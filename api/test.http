@@ -1,0 +1,77 @@
+### 1. Health check
+GET http://localhost:3000
+
+###
+
+### 2. Register a normal B2B user
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "business@mycompany.com",
+  "password": "password123",
+  "businessName": "My Test Company"
+}
+
+###
+
+### 3. Login as ADMIN
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@villageapi.com",
+  "password": "admin123"
+}
+
+###
+
+### 4. Get all users (paste admin token below from step 3 response)
+GET http://localhost:3000/api/admin/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJhZG1pbkB2aWxsYWdlYXBpLmNvbSIsInBsYW5UeXBlIjoidW5saW1pdGVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc2MjM3NzgyLCJleHAiOjE3NzYzMjQxODJ9.cMidsrItX_w48-ec4xdhBF6J9GyG3aTUdQaRGk0fvLg
+
+###
+
+### 5. Approve a user (replace 2 with the user id from step 4)
+PATCH http://localhost:3000/api/admin/users/3/approve
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJhZG1pbkB2aWxsYWdlYXBpLmNvbSIsInBsYW5UeXBlIjoidW5saW1pdGVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc2MjM3NzgyLCJleHAiOjE3NzYzMjQxODJ9.cMidsrItX_w48-ec4xdhBF6J9GyG3aTUdQaRGk0fvLg
+
+###
+
+### 6. Login as the approved B2B user
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "business@mycompany.com",
+  "password": "password123"
+}
+
+###
+
+### 7. Generate an API key (paste B2B user token from step 6)
+POST http://localhost:3000/api/auth/keys/generate
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJidXNpbmVzc0BteWNvbXBhbnkuY29tIiwicGxhblR5cGUiOiJmcmVlIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NzYyMzc5MjgsImV4cCI6MTc3NjMyNDMyOH0.f012j2ZdOavMGkSmLuMci2EfL5GczKPl1e1U6SsavMY
+Content-Type: application/json
+
+{
+  "name": "My Test Key"
+}
+
+###
+
+### 8. Get all states (paste apiKey from step 7)
+GET http://localhost:3000/api/v1/states
+X-API-Key: ak_7685d17ca73dfd42d94828d8e88bc310
+
+###
+
+### 9. Search villages (only works after data import)
+GET http://localhost:3000/api/v1/search?q=Manibeli
+X-API-Key: ak_7685d17ca73dfd42d94828d8e88bc310
+
+###
+
+### 10. Autocomplete
+GET http://localhost:3000/api/v1/autocomplete?q=mani
+X-API-Key: ak_7685d17ca73dfd42d94828d8e88bc310

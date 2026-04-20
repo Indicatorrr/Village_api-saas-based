@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Country {
+  id        Int      @id @default(autoincrement())
+  name      String
+  code      String   @unique
+  createdAt DateTime @default(now())
+  states    State[]
+}
+
+model State {
+  id        Int        @id @default(autoincrement())
+  name      String
+  code      String     @unique
+  countryId Int
+  createdAt DateTime   @default(now())
+  districts District[]
+  country   Country    @relation(fields: [countryId], references: [id])
+}
+
+model District {
+  id           Int           @id @default(autoincrement())
+  name         String
+  code         String        @unique
+  stateId      Int
+  createdAt    DateTime      @default(now())
+  state        State         @relation(fields: [stateId], references: [id])
+  subDistricts SubDistrict[]
+}
+
+model SubDistrict {
+  id         Int       @id @default(autoincrement())
+  name       String
+  code       String    @unique
+  districtId Int
+  createdAt  DateTime  @default(now())
+  district   District  @relation(fields: [districtId], references: [id])
+  villages   Village[]
+}
+
+model Village {
+  id            Int         @id @default(autoincrement())
+  name          String
+  code          String      @unique
+  subDistrictId Int
+  createdAt     DateTime    @default(now())
+  subDistrict   SubDistrict @relation(fields: [subDistrictId], references: [id])
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  businessName String
+  password     String
+  planType     String   @default("free")
+  status       String   @default("pending")
+  createdAt    DateTime @default(now())
+  apiKeys      ApiKey[]
+  apiLogs      ApiLog[]
+}
+
+model ApiKey {
+  id         Int      @id @default(autoincrement())
+  key        String   @unique
+  secretHash String
+  name       String
+  userId     Int
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+  apiLogs    ApiLog[]
+}
+
+model ApiLog {
+  id           Int      @id @default(autoincrement())
+  endpoint     String
+  responseTime Int
+  statusCode   Int
+  userId       Int
+  apiKeyId     Int
+  createdAt    DateTime @default(now())
+  apiKey       ApiKey   @relation(fields: [apiKeyId], references: [id])
+  user         User     @relation(fields: [userId], references: [id])
+}
